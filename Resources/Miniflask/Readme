@@ -1,0 +1,23 @@
+# MiniFlask
+
+MiniFlask is a **very small educational clone of Flask** built using only Python’s standard library.  
+It demonstrates how a basic web framework works internally: routing, request handling, and responses.
+
+The goal of this project is to **understand the internal flow of frameworks like Flask** rather than replace them.
+
+---
+
+
+# Project Structure
+
+miniflask/
+│
+├
+│── miniflask.py
+│── app.py
+│
+└── README.md
+
+# Run the application:
+
+python app.py

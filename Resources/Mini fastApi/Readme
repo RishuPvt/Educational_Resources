@@ -1,0 +1,62 @@
+# MiniFastAPI
+
+MiniFastAPI is a **minimal educational clone of FastAPI** built using only Python’s standard library.  
+It demonstrates how modern web frameworks work internally: routing, HTTP handling, JSON parsing, and database interaction using a **cursor-based database approach**.
+
+This project is designed for **learning framework internals**, not for production use.
+
+---
+
+# Project Structure
+
+minifastapi/
+│
+├── minifastapi/
+│ ├── init.py
+│ ├── app.py
+│ ├── routing.py
+│ ├── server.py
+│ └── database.py
+│
+│── main.py
+│
+├── requirements.txt
+└── README.md
+
+
+
+# Create a virtual environment:
+
+source venv/bin/activate
+
+# Install dependencies:
+
+pip install -r requirements.txt
+
+# Start PostgreSQL and create the database:
+
+CREATE DATABASE minifastapi_db;
+
+# Create the users table:
+
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(100),
+    password VARCHAR(100)
+);
+
+# Configure Database
+
+# Edit minifastapi/database.py and update credentials:
+
+def get_connection():
+    return psycopg2.connect(
+        host="localhost",
+        database="minifastapi_db",
+        user="postgres",
+        password="yourpassword"
+    )
+
+# Running the Server    
+
+python main.py

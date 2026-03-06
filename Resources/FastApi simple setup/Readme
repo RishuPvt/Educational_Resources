@@ -1,0 +1,70 @@
+# Using `uv` with FastAPI
+
+## Overview
+
+When using **`uv`**, you do **not** need to manually create a virtual environment.
+The `uv` tool automatically manages the environment and creates a **`.venv`** directory for your project.
+---
+
+## Initialize a Project
+
+Run the following command to initialize a new Python project:
+
+```
+uv init
+```
+
+## Install Dependencies
+
+To install FastAPI and Uvicorn:
+
+```
+uv add fastapi uvicorn
+```
+
+What happens when this command runs:
+
+* `uv` automatically creates a **`.venv`** virtual environment (if it does not exist).
+* Installs the packages inside `.venv`.
+* Updates the **`pyproject.toml`** file with the dependencies.
+
+You **do not need to manually create or activate a virtual environment**.
+
+---
+
+## Running the Application
+
+You can run commands inside the project environment using:
+
+```
+uv run uvicorn main:app --reload
+```
+
+This ensures the command runs inside the `.venv` managed by `uv`.
+
+---
+
+## Important Notes
+
+* Do **not mix manual `venv` with `uv` environments**.
+* If you manually create `venv`, you may end up with two environments:
+
+  * `venv/`
+  * `.venv/` (created by `uv`)
+* This can lead to errors like:
+
+```
+ModuleNotFoundError: No module named 'fastapi'
+```
+
+---
+
+## Recommended Workflow
+
+```
+uv init
+uv add fastapi uvicorn
+uv run uvicorn main:app --reload
+```
+
+This is the **clean and modern workflow** for managing Python projects using `uv`.

@@ -1,0 +1,38 @@
+# Customer Churn Prediction Model
+
+A Machine Learning project that predicts whether a customer will churn (leave a service) or stay, based on historical customer data. This model helps businesses identify at-risk customers and take proactive actions to improve retention.
+
+The project also includes a Streamlit web application that allows users to interact with the trained model through a simple UI and get churn predictions instantly.
+
+# Project Structure
+
+annclassification/
+│
+│──churn_dataset.csv
+│
+│──experiments.ipynb
+│
+│──app.py      # Streamlit UI application
+│
+├── requirements.txt
+└── README.md
+
+# Create a virtual environment
+
+ python -m venv venv
+
+# Activate environment
+ source venv/bin/activate
+
+# Install dependencies
+
+ pip install -r requirements.txt
+
+
+# Running the Streamlit Web App
+
+This project includes a Streamlit UI for easy interaction with the model.
+
+# Run the following command:
+
+streamlit run app.py
